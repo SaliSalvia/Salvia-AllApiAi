@@ -114,6 +114,7 @@ fun ChatScreen(
     val messages by viewModel.messages.collectAsState()
     val inputText by viewModel.inputText.collectAsState()
     val isGenerating by viewModel.isGenerating.collectAsState()
+    val generatingMessageId by viewModel.generatingMessageId.collectAsState()
     val selectedModelId by viewModel.selectedModelId.collectAsState()
     val availableModels by viewModel.availableModels.collectAsState()
     val isRefreshingModels by viewModel.isRefreshingModels.collectAsState()
@@ -468,7 +469,7 @@ fun ChatScreen(
                                 .padding(horizontal = 14.dp)
                                 .testTag("messages_list")
                         ) {
-                            items(messages, key = { it.id }) { msg ->
+                            items(messages.filter { it.id != generatingMessageId }, key = { it.id }) { msg ->
                                 MessageItem(message = msg)
                             }
 

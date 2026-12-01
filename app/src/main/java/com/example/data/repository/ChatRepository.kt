@@ -129,7 +129,10 @@ class ChatRepository(
         regenerate: Boolean = false,
         onChunkReceived: (String, String?) -> Unit, // contentChunk, reasoningChunk
         onError: (String) -> Unit,
-        onCompleted: (String) -> Unit
+        onCompleted: (String) -> Unit,
+        /** Supplied by the caller so the live streaming bubble and the persisted Room row
+         *  share one id and the same answer is never rendered twice. */
+        assistantMessageId: String = UUID.randomUUID().toString()
     ) = withContext(Dispatchers.IO) {
         if (userPrompt.isBlank() && attachments.isEmpty()) return@withContext
 
@@ -268,7 +271,7 @@ class ChatRepository(
             }
         }
 
-        val assistantMsgId = UUID.randomUUID().toString()
+        val assistantMsgId = assistantMessageId
         // Accumulate into StringBuilders. Concatenating an immutable String per
         // token copied the entire answer again on every chunk, which made long
         // responses quadratic in both CPU and garbage.
@@ -278,6 +281,9 @@ class ChatRepository(
         var lastSavedReasoningLength = -1
 
         var isInsideThinkTag = false
+        // Set when the provider reports an error mid-stream, so the run is not also
+        // reported as a completed answer.
+        var streamErrorMessage: String? = null
         var lastPeriodicSaveTime = System.currentTimeMillis()
 
         suspend fun periodicAutoSave() {
@@ -373,6 +379,7 @@ class ChatRepository(
                     }
                     is ProviderStreamEvent.Error -> {
                         updateTraceStep(steps, "step_stream", TraceStepStatus.FAILED, event.message)
+                        streamErrorMessage = event.message
                         onError(event.message)
                     }
                 }
@@ -402,6 +409,9 @@ class ChatRepository(
                 }
             }
 
+            // A provider error already ended the stream and surfaced its message; calling
+            // onCompleted here would report a failed answer as a finished one.
+            if (streamErrorMessage != null) return@withContext
             onCompleted(fullAssistantContent)
         } catch (e: CancellationException) {
             updateTraceStep(steps, "step_stream", TraceStepStatus.FAILED, "Generation stopped by user")

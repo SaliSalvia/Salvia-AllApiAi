@@ -84,6 +84,12 @@ class ChatViewModel(
     private val _streamingMessage = MutableStateFlow<ChatMessage?>(null)
     val streamingMessage = _streamingMessage.asStateFlow()
 
+    /** Id of the assistant row Room is still receiving streamed content for. The chat list
+     *  hides that row while it streams, otherwise the live bubble and the saved copy would
+     *  render the same answer twice. */
+    private val _generatingMessageId = MutableStateFlow<String?>(null)
+    val generatingMessageId = _generatingMessageId.asStateFlow()
+
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage = _errorMessage.asStateFlow()
 
@@ -127,7 +133,10 @@ class ChatViewModel(
     private var lastFlushNanos = 0L
     private var pendingFlushJob: Job? = null
 
-    private fun beginStreaming(conversationId: String) {
+    private fun beginStreaming(
+        conversationId: String,
+        messageId: String = UUID.randomUUID().toString()
+    ) {
         pendingFlushJob?.cancel()
         pendingFlushJob = null
         synchronized(streamLock) {
@@ -136,8 +145,9 @@ class ChatViewModel(
         }
         lastFlushNanos = 0L
         streamStartedAt = System.currentTimeMillis()
-        val id = UUID.randomUUID().toString()
+        val id = messageId
         streamMessageId = id
+        _generatingMessageId.value = id
         streamConversationId = conversationId
         _streamingMessage.value = ChatMessage(
             id = id,
@@ -203,6 +213,7 @@ class ChatViewModel(
             streamReasoning.setLength(0)
         }
         _streamingMessage.value = null
+        _generatingMessageId.value = null
     }
 
     init {
@@ -687,7 +698,8 @@ class ChatViewModel(
             chatRepository.saveDraftPrompt(convId, null)
         }
 
-        beginStreaming(convId)
+        val assistantMessageId = UUID.randomUUID().toString()
+        beginStreaming(convId, assistantMessageId)
 
         viewModelScope.launch {
             try {
@@ -709,7 +721,8 @@ class ChatViewModel(
                         // Keep imported ZIP candidates attached so the user can run the
                         // next Project Lab stage in the same conversation without re-uploading.
                         _attachments.value = _attachments.value.filter { it.isZipWorkspace }
-                    }
+                    },
+                    assistantMessageId = assistantMessageId
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -747,7 +760,8 @@ class ChatViewModel(
 
         _errorMessage.value = null
 
-        beginStreaming(convId)
+        val assistantMessageId = UUID.randomUUID().toString()
+        beginStreaming(convId, assistantMessageId)
 
         viewModelScope.launch {
             try {
@@ -766,7 +780,8 @@ class ChatViewModel(
                         endStreaming()
                         _errorMessage.value = err
                     },
-                    onCompleted = { endStreaming() }
+                    onCompleted = { endStreaming() },
+                    assistantMessageId = assistantMessageId
                 )
             } catch (e: CancellationException) {
                 throw e
