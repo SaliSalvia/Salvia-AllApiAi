@@ -782,7 +782,7 @@ class ChatViewModel(
         val convTitle = conversations.value.find { it.id == convId }?.title ?: "Chat"
         val sb = StringBuilder()
         sb.append("# ").append(convTitle).append("\n\n")
-        sb.append("> Exported from Salvia-H.Ai • provider-neutral multi-provider AI workspace\n\n")
+        sb.append("> Exported from SalviaAllApi • provider-neutral multi-provider AI workspace\n\n")
         sb.append("---\n\n")
 
         for (msg in _messages.value) {

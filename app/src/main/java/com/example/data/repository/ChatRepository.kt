@@ -250,7 +250,7 @@ class ChatRepository(
         apiMessages.add(
             ProviderMessage(
                 role = "system",
-                content = "You are Salvia-H.Ai, a production-quality personal AI agent that can run on any configured provider (Google AI Studio, HCNSEC, Groq, OpenRouter and more). Provide accurate, clean, structured responses with clear markdown and syntax-highlighted code blocks."
+                content = "You are SalviaAllApi, a production-quality personal AI agent that can run on any configured provider (Google AI Studio, HCNSEC, Groq, OpenRouter and more). Provide accurate, clean, structured responses with clear markdown and syntax-highlighted code blocks."
             )
         )
 

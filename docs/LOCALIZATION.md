@@ -25,7 +25,7 @@ SALi-HCNSEC uses a **dependency-free localization layer** (no Android strings.xm
 - Keep strings short: they must fit the existing compact Material 3 layout.
 - Use the lambda properties for anything count-like; never concatenate numbers into fixed strings.
 - Do not embed markdown or HTML in translated strings.
-- Preserve the brand names (Salvia-H.Ai, SalarSalvia) untranslated.
+- Preserve the brand names (SalviaAllApi, SalarSalvia) untranslated.
 
 ## RTL / locale quality checklist (per language, per release)
 

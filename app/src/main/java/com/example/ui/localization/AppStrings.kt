@@ -77,7 +77,7 @@ data class AppStrings(
 
 private val englishStrings = AppStrings(
     language = AppLanguage.ENGLISH,
-    appName = "Salvia-H.Ai",
+    appName = "SalviaAllApi",
     brandByline = "SalarSalvia · private intelligence workspace",
     secureAgent = "Secure autonomous AI agent · bring your own API keys",
     connectProvider = "Connect provider",
@@ -116,7 +116,7 @@ private val englishStrings = AppStrings(
     refactorSubtitle = "Improve architecture, performance, and reliability",
     reasoningTitle = "Solve a hard problem",
     reasoningSubtitle = "Follow a rigorous step-by-step reasoning path",
-    messagePlaceholder = "Message Salvia-H.Ai…",
+    messagePlaceholder = "Message SalviaAllApi…",
     thoughtProcess = "Thought process",
     copyThoughtProcess = "Copy thought process",
     copied = "Copied",
@@ -182,7 +182,7 @@ private val persianStrings = englishStrings.copy(
     refactorSubtitle = "بهبود معماری، سرعت و قابلیت اطمینان",
     reasoningTitle = "حل یک مسئله دشوار",
     reasoningSubtitle = "مشاهده مسیر استدلال مرحله‌به‌مرحله",
-    messagePlaceholder = "پیام برای Salvia-H.Ai…",
+    messagePlaceholder = "پیام برای SalviaAllApi…",
     thoughtProcess = "فرآیند فکر کردن",
     copyThoughtProcess = "کپی فرآیند فکر کردن",
     copied = "کپی شد",

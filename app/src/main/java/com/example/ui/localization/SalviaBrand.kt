@@ -39,7 +39,7 @@ val SalviaGold = Color(0xFFF3C77B)
 fun SalviaLogo(
     modifier: Modifier = Modifier,
     size: androidx.compose.ui.unit.Dp = 76.dp,
-    contentDescription: String = "Salvia-H.Ai logo"
+    contentDescription: String = "SalviaAllApi logo"
 ) {
     Box(
         modifier = modifier

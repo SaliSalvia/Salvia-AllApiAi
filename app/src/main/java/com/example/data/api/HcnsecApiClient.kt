@@ -86,7 +86,7 @@ class HcnsecApiClient(
         val builder = Request.Builder()
             .url(url)
             .header("Accept", "application/json")
-            .header("User-Agent", "Salvia-H.Ai-Android/1.0")
+            .header("User-Agent", "SalviaAllApi-Android/1.0")
         if (provider != AiProvider.GOOGLE_AI_STUDIO) {
             val key = apiKey ?: apiKeyRepository.getProviderKey(provider).orEmpty()
             builder.header("Authorization", "Bearer $key")

@@ -24,6 +24,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Sali-HCNSEC"
+rootProject.name = "SalviaAllApi"
 
 include(":app")
