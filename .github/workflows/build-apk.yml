@@ -82,7 +82,7 @@ jobs:
               -keystore release.keystore -storetype PKCS12 \
               -storepass "${STORE_PASSWORD}" -keypass "${KEY_PASSWORD}" \
               -alias "${KEY_ALIAS}" -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=SALi-HCNSEC, OU=Personal, O=Sali, C=US"
+              -dname "CN=SalviaAllApi, OU=Personal, O=Sali, C=US"
             {
               echo "STORE_PASSWORD=${STORE_PASSWORD}"
               echo "KEY_PASSWORD=${KEY_PASSWORD}"
@@ -222,7 +222,7 @@ jobs:
           blob = sys.argv[1] if len(sys.argv) > 1 else ""
 
           out = []
-          out.append("Signed **release** build of SALi-HCNSEC.")
+          out.append("Signed **release** build of SalviaAllApi.")
           out.append("")
           out.append("| | |")
           out.append("| --- | --- |")
@@ -268,5 +268,5 @@ jobs:
           TAG="apk-build-${GITHUB_RUN_NUMBER}"
           gh release create "${TAG}" "${APK_PATH}" \
             --target "${GITHUB_SHA}" \
-            --title "SALi-HCNSEC release APK (build ${GITHUB_RUN_NUMBER})" \
+            --title "SalviaAllApi release APK (build ${GITHUB_RUN_NUMBER})" \
             --notes-file /tmp/report.md
