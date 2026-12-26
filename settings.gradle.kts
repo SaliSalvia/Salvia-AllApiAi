@@ -24,6 +24,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "SalviaAllApi"
+rootProject.name = "Salvia-AllApiAi"
 
 include(":app")
