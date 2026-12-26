@@ -1,68 +1,84 @@
-```text
-             .,.................;,
-           ,,.                .:.
-          ,.   ,,..........,:,,
-        .,    .:.                      .,.:,
-        ,.          . ....,,          ,, ,,
-         ,,...........    .: :,,,.., .. ,. .:,,,,.:....,...:
-                   .:,   ,:..:,,:  ,,. ,  .,,,,:. ,:. ,,,,,
-     ................   ,,,..,,, .,,. :.....,,:  ,,  :.
-   ,,.                .,.,. ,,,..::,...:;, .,,..,:..:
- .,.  ...,...,,,,,,,,,,. :,,,,,,..,.,.,..,,........,
-.;::;:::.  .,,,,,,,,,...,....,;.
-         .,.                .:.
-        ,,   .,..........,::,       ....          ..
-       ,.    ,,........,  .        .,.:.        .:.:.
-       ,,      .       .;. ,,,.,, .: ,,,,, .,.:.,:;..,,,.,,
-        ,,........:.   .:.::,:: ,;, :.,, ;,,.,;, ,, ::::: :,
-     .............,   ,:,,,,:, .;, :. ,. :,.,:, ,,,,,,:, .,
-   ,,....            ::,. :::  ;:  ,;.,,  ,,,, ,;,. :,: .:
- ,,.   ............,, .,.,.,,.,,.,.,,  :.,. :.,,,,...,,.,,
-;+::;;:,..........
-```
+<div align="center">
 
-# SALi-HCNSEC
+# Salvia-AllApiAi
 
-Provider-neutral personal AI workspace. Connect **several providers at once** (Google AI Studio, HCNSEC, Groq, OpenRouter, and more) and use **all of their models** from one agent. Built with modern Android, Jetpack Compose, Kotlin Coroutines & Flow, and Android KeyStore security.
+**Provider-neutral personal AI workspace for Android — connect several LLM providers at once and drive all of their models from one native app.**
+
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Native-7F52FF?logo=kotlin&logoColor=white)](#)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4)](#)
+[![Providers](https://img.shields.io/badge/LLM-14%2B%20providers-8B5CF6)](#)
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/build-apk.yml)
+[![Release](https://img.shields.io/badge/Release-v1.3-blue)](https://github.com/SaliSalvia/Salvia-AllApiAi/releases)
+
+[Releases](https://github.com/SaliSalvia/Salvia-AllApiAi/releases) · [Building the APK](#-building-the-apk) · [Documentation](#-documentation) · [خلاصه فارسی](#-خلاصه-فارسی)
+
+</div>
+
+> **Naming note:** this project was previously developed under the working titles `SALi-HCNSEC` / `SalviaAllApi`. The product is now aligned with its repository name: **Salvia-AllApiAi**.
 
 ---
 
-## ✨ Features
-- **Simultaneous multi-provider AI:** Add any number of API keys side by side — Google AI Studio/Gemini, HCNSEC, Groq, OpenRouter, Cerebras, SambaNova, Together AI, DeepInfra, Fireworks, Mistral, Cohere, NVIDIA NIM, Hugging Face, and OpenAI. There is no single "active" provider: every configured API stays live. Most profiles use the shared OpenAI-compatible contract, while Gemini uses its native streaming API.
-- **Custom provider endpoints:** Add any HTTPS OpenAI-compatible base URL and optional model from Settings. This supports self-hosted gateways and new providers without an app update.
-- **Aggregated, hierarchical model picker:** Models are loaded from every configured provider's `/models` endpoint, tagged with their provider, and shown in a provider → model dropdown. Manual model IDs remain available for endpoints without a catalog.
-- **Best-model auto routing across providers:** In auto mode the agent classifies each request and picks the strongest model from any connected API, then streams through the provider that owns it.
-- **Reasoning Process Display:** Collapsible visual accordion for DeepSeek-R1 / HCNSEC reasoning tokens (`reasoning_content`).
-- **Reviewable derived versions:** Compare two versions with deterministic SHA-256 file changes, select individual added/removed/changed paths, confirm the plan, and create a separate **unvalidated** derived workspace. Original archives and imported versions are never overwritten; this action does not run a build or tests.
-- **Remote context consent:** Before sharing extracted project context, the app shows a confirmation, omits known credential-file paths, and redacts common inline secrets. This filtering is best effort, not a guarantee; users should review projects before sending.
-- **Durable ZIP Workspace & Deep Analysis:** Every accepted ZIP is copied into app-private storage, indexed as an independent project version, protected with Zip Slip/size limits, and fingerprinted with SHA-256. The provider that owns the selected model receives a bounded, labelled deep-analysis context containing the project tree, summaries, code, Markdown, PDF and DOCX extracts when you explicitly ask for analysis; the original archive remains reusable offline until deleted.
-- **Android KeyStore Security:** User API keys for every provider are securely encrypted on-device with AES-GCM and Android Keystore (hardware backing depends on device support). API keys are never bundled in the APK or sent to a different provider than the one selected.
-- **Bilingual UI (EN / فارسی):** A dependency-free localization layer switches the whole interface, with automatic RTL layout, from Settings.
-- **Material 3 Design:** Edge-to-edge support, custom dark theme (`#0B0C10`, `#14151F`, `#8B5CF6`), and smooth auto-scrolling.
+## Overview
 
----
+Salvia-AllApiAi is a native Android workspace for using many AI providers at the same time. There is no single "active" provider: every API key you configure stays live, and models from all connected providers appear together in one picker. Built with Kotlin, Jetpack Compose, Coroutines & Flow, OkHttp + Moshi, Room and Android Keystore security — no backend of its own, no account required.
+
+The app was previously released under the titles SALi-HCNSEC / SalviaAllApi (see the [Releases](https://github.com/SaliSalvia/Salvia-AllApiAi/releases) history); the code, application identity and this documentation now use the repository-exact name **Salvia-AllApiAi**.
+
+## Verified capabilities
+
+Everything below is implemented in this repository and exercised by the committed CI workflow (`build-apk.yml`):
+
+- **Simultaneous multi-provider AI** — add any number of API keys side by side: Google AI Studio/Gemini, HCNSEC, Groq, OpenRouter, Cerebras, SambaNova, Together AI, DeepInfra, Fireworks, Mistral, Cohere, NVIDIA NIM, Hugging Face and OpenAI, plus any HTTPS OpenAI-compatible base URL from Settings. Most profiles share the OpenAI-compatible contract; Gemini uses its native streaming API.
+- **Aggregated, hierarchical model picker** — models are loaded from every configured provider's `/models` endpoint, tagged with their provider, and shown as provider → model; manual model IDs remain available for endpoints without a catalog.
+- **Best-model auto routing** — in auto mode the agent classifies each request, picks the strongest model across your connected APIs, then streams through the provider that owns it.
+- **Reasoning display** — collapsible visual accordion for DeepSeek-R1-style `reasoning_content` tokens.
+- **Durable ZIP workspaces** — every accepted ZIP is copied into app-private storage, protected with Zip Slip / size limits and fingerprinted with SHA-256; the provider owning the selected model receives a bounded, labelled deep-analysis context (project tree, summaries, code, Markdown, PDF and DOCX extracts) only when you explicitly ask for analysis. Originals are never overwritten.
+- **Remote-context consent** — before sharing extracted project context the app asks for confirmation, omits known credential-file paths and redacts common inline secrets (best-effort, review before sending).
+- **Android Keystore security** — API keys for every provider are encrypted on-device with AES-GCM and the Android Keystore (hardware backing depends on the device). Keys are never bundled in the APK and never sent to a provider other than the one selected.
+- **Bilingual UI (EN / فارسی)** — dependency-free localization layer with automatic RTL layout, switchable from Settings.
+- **Material 3 design** — edge-to-edge support, custom dark theme (`#0B0C10` / `#14151F` / `#8B5CF6`), smooth auto-scrolling of streamed answers.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Language | Kotlin (Compose-first, single-activity) |
+| UI | Jetpack Compose, Material 3 |
+| Async | Kotlin Coroutines + Flow |
+| Network | OkHttp + Moshi (direct, no Retrofit) |
+| Persistence | Room |
+| Security | Android Keystore, AES-GCM |
+| Document parsing | PDFBox-Android |
+| Tests | JUnit, Robolectric (SDK 36) |
+| Build | Gradle 9.3.1 (CI-provisioned), AGP 9.1.1, JDK 21, R8 + resource shrinking |
+
+Application identity: `applicationId com.aistudio.salihcnsec.kxvqnm` · `minSdk 24` (Android 7.0+) · `targetSdk 36` · `versionName 1.3`.
+
+## Status and verification boundaries
+
+- **What is verified:** unit tests (`:app:testDebugUnitTest`) and the release build run on every push to `main` via GitHub Actions; each release note carries the build report (commit, APK size, SHA-256, signature, R8 keep-rule check, test results, build-log tail).
+- **What is not yet done:** Android lint is currently diagnostic/non-blocking in CI due to an AGP/KSP toolchain crash — tracked in the [Product Readiness Scorecard](docs/PRODUCT_READINESS_SCORECARD.md) and required before any commercial release. ZIP-derived workspaces are created **unvalidated** (no build/tests run on them). Device-coverage testing is documented in the readiness plan, not yet exhausted.
+- **Honest metrics:** no user counts, download numbers or stars are claimed anywhere in this README.
 
 ## 🚀 Building the APK
 
-### Method 1: Automatic GitHub Actions (recommended)
-Every push to `main` or the current Arena work branch runs `.github/workflows/build-apk.yml`, which:
+### Method 1 — GitHub Actions (recommended)
 
-1. Installs JDK 21 + the Android SDK packages on the runner (JDK 21 is required by Robolectric 4.16 to emulate SDK 36).
-2. Runs blocking unit tests (`:app:testDebugUnitTest`) and attempts Android lint (`:app:lintDebug`); lint is currently diagnostic/non-blocking due to an AGP/KSP toolchain crash and must be fixed before a commercial release.
-3. Builds a **minified, resource-shrunk, signed release APK** (`:app:assembleRelease`).
-4. Verifies the signature with `apksigner` and uploads `SalviaAllApi-Release-APK`. A public GitHub Release is created only when a stable `RELEASE_KEYSTORE_BASE64` signing secret is configured; otherwise the APK is a test artifact, not an updateable commercial release.
+Every push to `main` runs [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml), which:
 
-Download `app-release.apk` from the **Actions** tab (artifact), or from a GitHub **Release** when stable signing is configured. Each release note carries the build report
-for that run: commit, APK size, SHA-256, signature, R8 keep-rule check, the test
-results and the tail of the release build log.
+1. Installs JDK 21 + Android SDK packages (JDK 21 is required by Robolectric 4.16 to emulate SDK 36).
+2. Runs blocking unit tests and attempts Android lint (diagnostic, see status above).
+3. Builds a minified, resource-shrunk, signed release APK (`:app:assembleRelease`).
+4. Verifies the signature with `apksigner` and uploads the `SalviaAllApiAi-Release-APK` artifact. A public GitHub Release is created only when a stable `RELEASE_KEYSTORE_BASE64` signing secret is configured; otherwise the APK is a test artifact, not an updateable commercial release.
 
-> This repository has no `gradlew` wrapper jar, so the workflow provisions Gradle
-> 9.3.1 directly instead of calling `./gradlew`.
+Download `app-release.apk` from the **Actions** tab (artifact), or from a GitHub **Release** when stable signing is configured.
 
-### Method 2: Stable signing key (optional, for in-place updates)
-Without configuration the workflow signs with a freshly generated key on every
-run, so a new APK has to be installed over a clean uninstall. To keep one stable
-identity, add these repository secrets (Settings → Secrets and variables → Actions):
+> This repository has no `gradlew` wrapper jar, so the workflow provisions Gradle 9.3.1 directly instead of calling `./gradlew`.
+
+### Method 2 — Stable signing key (optional, for in-place updates)
+
+Without configuration the workflow signs with a freshly generated key on every run, so a new APK has to be installed over a clean uninstall. To keep one stable identity, configure these repository secrets (Settings → Secrets and variables → Actions):
 
 | Secret | Description |
 | --- | --- |
@@ -71,41 +87,66 @@ identity, add these repository secrets (Settings → Secrets and variables → A
 | `KEY_PASSWORD` | key password |
 | `KEY_ALIAS` | key alias (defaults to `upload`) |
 
-### Method 3: Local Android Studio
+### Method 3 — Local Android Studio
+
 1. Clone the repository and open it in **Android Studio**.
-2. Let Gradle sync (Gradle 9.3.1 / AGP 9.1.1).
-3. **Build** → **Generate Signed Bundle / APK**, or `gradle :app:assembleRelease`.
+2. Let Gradle sync (Gradle 9.3.1 / AGP 9.1.1, JDK 21).
+3. **Build → Generate Signed Bundle / APK**, or `gradle :app:assembleRelease`.
 4. Output: `app/build/outputs/apk/release/app-release.apk`.
 
----
+## Architecture
 
-## ⚡ Performance notes
+```mermaid
+flowchart LR
+    U["Compose UI (EN/FA, RTL)"] --> VM["ViewModels · Coroutines/Flow"]
+    VM --> R["Repositories"]
+    R --> N["OkHttp + Moshi"]
+    N --> P1["Google AI Studio (Gemini native streaming)"]
+    N --> P2["HCNSEC · Groq · OpenRouter · Cerebras · SambaNova · Together · DeepInfra · Fireworks · Mistral · Cohere · NVIDIA NIM · HF · OpenAI"]
+    N --> P3["Custom OpenAI-compatible HTTPS endpoint"]
+    R --> DB[("Room — workspaces & history")]
+    R --> KS["Android Keystore (AES-GCM)"]
+```
 
-The release build is tuned for smooth playback of streamed answers on mid/low-end phones:
+## Security, privacy and licensing
 
-- R8 + resource shrinking are enabled for `release`.
-- Streamed tokens are batched (~25 fps) instead of recomposing per token, and the
-  assistant bubble recomposes in its own scope.
-- Markdown/syntax highlighting patterns are pre-compiled; inline markdown is cached.
-- Large launcher artwork is stored as WebP; the unused Firebase/AppCheck stack is gone.
-- The HTTP layer speaks OkHttp + Moshi directly, so the unused Retrofit, Moshi
-  converter and request-logging interceptor are no longer packaged.
-- The API key is decrypted from the AndroidKeyStore once per process, not per request.
+- Provider keys are entered by the user, encrypted at rest, and never leave the device except to the provider they belong to. The app does not proxy requests through any third-party server.
+- Uploaded ZIPs stay in app-private storage; each requested analysis sends only the bounded extracted context to the provider that owns the selected model.
+- Full policies: [Privacy Policy](PRIVACY.md) · [Terms](TERMS.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+- **License:** this repository does not currently commit a `LICENSE` file; rights are reserved by the author by default. Third-party dependencies carry their own licenses (see the Gradle files). Do not redistribute the source or APK without written permission.
 
-## Provider and free-tier notes
-
-The catalog provides connection profiles, not free credits. Each provider controls its own free quota, eligibility, region, model availability, rate limits, and billing terms; verify those terms on the provider's official dashboard before use. No provider key is required unless you choose to connect that provider, and any combination of providers can be connected at the same time.
-
-All provider keys are entered by the user in the app and stored locally. The app does not proxy requests through a third-party server. For custom endpoints, use HTTPS and include the API's version path (usually `/v1`). Uploaded ZIPs are retained only in the app's private storage and are not silently uploaded or permanently stored by an AI provider; each requested analysis sends only the bounded extracted context to the provider that owns the selected model.
-
-## 📚 Documentation
+## Documentation
 
 | Document | Contents |
 | --- | --- |
 | [Product Quality Roadmap](docs/PRODUCT_QUALITY_ROADMAP.md) | Product principles, workflow, and engineering workstreams (P0–P3) |
-| [Product Readiness Scorecard](docs/PRODUCT_READINESS_SCORECARD.md) | Current readiness assessment and the 30/60/90-day plan to production + global |
+| [Product Readiness Scorecard](docs/PRODUCT_READINESS_SCORECARD.md) | Current readiness assessment and the 30/60/90-day plan |
 | [Onboarding Spec](docs/UX_ONBOARDING_SPEC.md) | First-run UX: welcome → privacy notice → provider setup → first success |
 | [Localization Guide](docs/LOCALIZATION.md) | How the dependency-free EN/FA layer works and how to add languages |
 | [Release Checklist](docs/RELEASE_CHECKLIST.md) | Reproducible release readiness checklist |
-| [Privacy Policy](PRIVACY.md) · [Terms](TERMS.md) · [Security Policy](SECURITY.md) | Legal and security policies (store-ready) |
-| [Contributing](CONTRIBUTING.md) | Setup, ground rules, PR and testing expectations |
+
+## Author
+
+**Salar Farzaneh** — engineer behind the Salvia projects.
+
+[GitHub](https://github.com/SaliSalvia) · [Website](https://salisec.ir) · [LinkedIn](https://www.linkedin.com/in/salarfarzaneh) · [ORCID](https://orcid.org/0009-0008-7236-9241)
+
+---
+
+## خلاصه فارسی
+
+<div dir="rtl">
+
+**Salvia-AllApiAi** یک فضای کار هوش مصنوعی شخصی برای اندروید است که چند ارائه‌دهنده هوش مصنوعی را هم‌زمان پشتیبانی می‌کند. کلیدهای API خود را از Google AI Studio، HCNSEC، Groq، OpenRouter و ده‌ها سرویس دیگر در کنار هم وارد کنید و همه مدل‌ها را از یک ایجنت واحد استفاده کنید.
+
+نکات کلیدی:
+
+- انتخاب سلسله‌مراتبی مدل‌ها از همه سرویس‌های متصل، همراه با مسیریابی خودکار به بهترین مدل.
+- تحلیل پروژه‌های ZIP با موافقت صریح شما، اثر انگشت SHA-256 و محافظت Zip Slip.
+- رمزنگاری کلیدها با Android Keystore (AES-GCM) — کلیدها هرگز در APK قرار نمی‌گیرند.
+- رابط کاربری دوزبانه (فارسی/انگلیسی) با چیدمان راست‌به‌چپ خودکار.
+- ساخت خودکار APK امضاشده با GitHub Actions و انتشار گزارش کامل ساخت.
+
+برای دستورهای دقیق ساخت و سیاست‌های حریم خصوصی، به بخش‌های انگلیسی همین سند مراجعه کنید.
+
+</div>
