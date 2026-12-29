@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Salvia-AllApiAi",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Android",
+  "description": "Provider-neutral personal AI workspace for Android: connect several AI providers at once and use all of their models from one agent.",
+  "author": {
+    "@type": "Person",
+    "name": "Salar Farzaneh",
+    "url": "https://github.com/SaliSalvia"
+  },
+  "codeRepository": "https://github.com/SaliSalvia/Salvia-AllApiAi",
+  "programmingLanguage": "Kotlin",
+  "inLanguage": ["en", "fa"],
+  "isAccessibleForFree": true
+}
